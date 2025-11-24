@@ -1,0 +1,136 @@
+{
+  "tracks": [
+    {
+      "file_path": "assets/sounds\\hihat.wav",
+      "title": "hihat.wav",
+      "artist": "Unknown Artist",
+      "album": "Unknown Album",
+      "duration": 0.1,
+      "bpm": 120.0,
+      "file_size": 17684,
+      "format": ".wav",
+      "is_analyzed": true
+    },
+    {
+      "file_path": "assets/sounds\\kick.wav",
+      "title": "kick.wav",
+      "artist": "Unknown Artist",
+      "album": "Unknown Album",
+      "duration": 0.5,
+      "bpm": 120.0,
+      "file_size": 88244,
+      "format": ".wav",
+      "is_analyzed": true
+    },
+    {
+      "file_path": "assets/sounds\\snare.wav",
+      "title": "snare.wav",
+      "artist": "Unknown Artist",
+      "album": "Unknown Album",
+      "duration": 0.3,
+      "bpm": 120.0,
+      "file_size": 52964,
+      "format": ".wav",
+      "is_analyzed": true
+    },
+    {
+      "file_path": "assets/sounds\\test_tone.wav",
+      "title": "test_tone.wav",
+      "artist": "Unknown Artist",
+      "album": "Unknown Album",
+      "duration": 5.0,
+      "bpm": 120.0,
+      "file_size": 882044,
+      "format": ".wav",
+      "is_analyzed": true
+    },
+    {
+      "file_path": "assets/sounds\\test_tone2.wav",
+      "title": "test_tone2.wav",
+      "artist": "Unknown Artist",
+      "album": "Unknown Album",
+      "duration": 5.0,
+      "bpm": 120.0,
+      "file_size": 882044,
+      "format": ".wav",
+      "is_analyzed": true
+    },
+    {
+      "file_path": "assets/sounds\\test_track_120bpm.wav",
+      "title": "test_track_120bpm.wav",
+      "artist": "Unknown Artist",
+      "album": "Unknown Album",
+      "duration": 30.0,
+      "bpm": 120.0,
+      "file_size": 5292044,
+      "format": ".wav",
+      "is_analyzed": true
+    },
+    {
+      "file_path": "assets/sounds\\test_track_128bpm.wav",
+      "title": "test_track_128bpm.wav",
+      "artist": "Unknown Artist",
+      "album": "Unknown Album",
+      "duration": 30.0,
+      "bpm": 120.0,
+      "file_size": 5292044,
+      "format": ".wav",
+      "is_analyzed": true
+    },
+    {
+      "file_path": "assets/sounds\\test_track_140bpm.wav",
+      "title": "test_track_140bpm.wav",
+      "artist": "Unknown Artist",
+      "album": "Unknown Album",
+      "duration": 30.0,
+      "bpm": 120.0,
+      "file_size": 5292044,
+      "format": ".wav",
+      "is_analyzed": true
+    },
+    {
+      "file_path": "C:/Users/steve/Downloads/Netsky - Memory Lane.mp3",
+      "title": "Netsky - Memory Lane",
+      "artist": "UKF Drum & Bass",
+      "album": "Unknown Album",
+      "duration": 333.58367346938775,
+      "bpm": 87.5926906779661,
+      "file_size": 13367214,
+      "format": ".mp3",
+      "is_analyzed": true
+    },
+    {
+      "file_path": "C:/Users/steve/Downloads/Nightshift.mp3",
+      "title": "Nightshift",
+      "artist": "Charlotte Plank",
+      "album": "Nightshift",
+      "duration": 173.7404081632653,
+      "bpm": 0.0,
+      "file_size": 7014929,
+      "format": ".mp3",
+      "is_analyzed": false
+    },
+    {
+      "file_path": "C:/Users/steve/Downloads/Sub Focus - Wildfire.mp3",
+      "title": "Sub Focus - Wildfire",
+      "artist": "UKF Drum & Bass",
+      "album": "Unknown Album",
+      "duration": 234.55346938775511,
+      "bpm": 0.0,
+      "file_size": 9433195,
+      "format": ".mp3",
+      "is_analyzed": false
+    },
+    {
+      "file_path": "C:/Users/steve/Downloads/Solar System.mp3",
+      "title": "Solar System",
+      "artist": "Sub Focus",
+      "album": "Solar System / Siren",
+      "duration": 288.0261224489796,
+      "bpm": 0.0,
+      "file_size": 11610565,
+      "format": ".mp3",
+      "is_analyzed": false
+    }
+  ]
+}

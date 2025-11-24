@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cool Waveform Visualizer</title>
+<style>
+  body {
+    margin: 0;
+    background: radial-gradient(circle at center, #000010, #000);
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+  }
+  canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+  }
+  #status {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: #00f0ff;
+    font-size: 18px;
+    text-shadow: 0 0 10px #00f0ff;
+    z-index: 100;
+  }
+  #instructions {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: #ff00ff;
+    font-size: 14px;
+    text-shadow: 0 0 10px #ff00ff;
+    z-index: 100;
+  }
+</style>
+</head>
+<body>
+<canvas id="visualizer"></canvas>
+<div id="status">🎤 Requesting microphone access...</div>
+<div id="instructions">Click "Allow" when prompted for microphone access</div>
+<script>
+const canvas = document.getElementById('visualizer');
+const ctx = canvas.getContext('2d');
+const status = document.getElementById('status');
+const instructions = document.getElementById('instructions');
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+// Performance optimizations
+let frameCount = 0;
+const targetFPS = 30; // Reduced from 60fps to 30fps for better performance
+const frameInterval = 1000 / targetFPS;
+let lastFrameTime = 0;
+
+// Create demo waveform while waiting for mic
+function drawDemo() {
+  const now = performance.now();
+  if (now - lastFrameTime < frameInterval) return;
+  lastFrameTime = now;
+  
+  ctx.fillStyle = "rgba(0,0,0,0.2)"; // More fade for smoother trails
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  
+  ctx.lineWidth = 2;
+  const gradient = ctx.createLinearGradient(0, 0, canvas.width, 0);
+  gradient.addColorStop(0, "#00f0ff");
+  gradient.addColorStop(1, "#ff00ff");
+  ctx.strokeStyle = gradient;
+  
+  ctx.beginPath();
+  const time = Date.now() * 0.001;
+  // Reduced sample points for better performance
+  for (let x = 0; x < canvas.width; x += 4) {
+    const y = canvas.height / 2 + Math.sin((x * 0.01) + time * 2) * 50;
+    if (x === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+}
+
+// Start with demo
+let demoInterval = setInterval(drawDemo, 16);
+
+navigator.mediaDevices.getUserMedia({ audio: true })
+  .then(stream => {
+    clearInterval(demoInterval);
+    status.textContent = "🎵 Microphone connected! Speak or make sounds!";
+    instructions.textContent = "Optimized for smooth performance";
+    
+    const audioCtx = new AudioContext();
+    const source = audioCtx.createMediaStreamSource(stream);
+    const analyser = audioCtx.createAnalyser();
+    
+    // Optimized audio settings for better performance
+    analyser.fftSize = 512; // Reduced from 2048 to 512 for better performance
+    analyser.smoothingTimeConstant = 0.8; // Add smoothing to reduce jitter
+    source.connect(analyser);
+
+    const bufferLength = analyser.fftSize;
+    const dataArray = new Float32Array(bufferLength);
+
+    function draw() {
+      requestAnimationFrame(draw);
+      
+      // Frame rate limiting for consistent performance
+      const now = performance.now();
+      if (now - lastFrameTime < frameInterval) return;
+      lastFrameTime = now;
+
+      analyser.getFloatTimeDomainData(dataArray);
+
+      // Optimized background fade
+      ctx.fillStyle = "rgba(0,0,0,0.15)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.lineWidth = 3;
+      
+      // Cache gradient creation for better performance
+      if (!draw.gradient) {
+        draw.gradient = ctx.createLinearGradient(0, 0, canvas.width, 0);
+        draw.gradient.addColorStop(0, "#00f0ff");
+        draw.gradient.addColorStop(0.5, "#8000ff");
+        draw.gradient.addColorStop(1, "#ff00ff");
+      }
+      ctx.strokeStyle = draw.gradient;
+
+      ctx.beginPath();
+      
+      // Optimized drawing with reduced sample points
+      const step = Math.max(1, Math.floor(bufferLength / 200)); // Adaptive sampling
+      const sliceWidth = canvas.width / (bufferLength / step);
+      let x = 0;
+      
+      for (let i = 0; i < bufferLength; i += step) {
+        const v = dataArray[i] * 200; // Reduced amplitude scaling
+        const y = canvas.height / 2 + v;
+        
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+        x += sliceWidth;
+      }
+      ctx.stroke();
+      
+      frameCount++;
+    }
+
+    draw();
+  })
+  .catch(err => {
+    clearInterval(demoInterval);
+    status.textContent = "❌ Microphone access denied or unavailable";
+    instructions.textContent = "Please refresh and allow microphone access, or check your microphone settings";
+    console.error('Error accessing microphone:', err);
+    
+    // Continue with optimized demo pattern
+    setInterval(drawDemo, frameInterval);
+  });
+
+// Handle window resize for better performance
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  // Clear cached gradient on resize
+  if (typeof draw !== 'undefined' && draw.gradient) {
+    delete draw.gradient;
+  }
+});
+</script>
+</body>
+</html>
